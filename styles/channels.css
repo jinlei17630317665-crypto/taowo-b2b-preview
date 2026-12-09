@@ -13,10 +13,18 @@
 .channel-intro h1 { margin: 4px 0; line-height: 1.25; color: var(--ink-950); }
 .channel-intro p, .channel-card p, .channel-opportunity p { margin: 4px 0; color: var(--ink-700); }
 .channel-intro small, .channel-card small, .channel-opportunity small { color: var(--ink-500); }
-.channel-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 13px; }
+.channel-filters {
+  --channel-filter-height: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 13px;
+}
 .channel-filters .field { flex: 1 1 145px; }
+.channel-filters :is(input, select, button) { height: var(--channel-filter-height); }
 .channel-filters input, .channel-filters select { width: 100%; }
-.channel-filters input[type=search] { min-height: 38px; padding: 8px 10px; border: 1px solid var(--line-base); border-radius: var(--r-md); background: var(--bg-surface); color: var(--ink-950); appearance: none; }
+.channel-filters input[type=search] { padding-inline: 10px; border: 1px solid var(--line-base); border-radius: var(--r-md); background: var(--bg-surface); color: var(--ink-950); appearance: none; }
 .channel-cards { display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)); }
 .channel-card { background: var(--bg-surface); border: 1px solid var(--line-base); border-radius: var(--r-md); overflow: hidden; }
 .channel-card > a > img { width: 100%; height: 154px; object-fit: cover; }
@@ -72,6 +80,12 @@
   #portalHotWords { order: 3; flex: 1 0 100%; }
   .portal-floor-products { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
   .channel-intro { padding: 15px; align-items: start; }
+  .channel-filters {
+    --channel-filter-height: 44px;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .channel-filters > button { grid-column: 1 / -1; justify-self: end; }
   .channel-cards { grid-template-columns: minmax(0,1fr); }
   .channel-card > a > img { height: 120px; }
   .channel-page input, .channel-page select, .channel-page textarea { font-size: 16px; }

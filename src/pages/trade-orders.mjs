@@ -164,16 +164,20 @@ function cartEditor(ctx,buyer,source,selection){
     rows.push({product,sku,item});
     groups.set(group,rows);
   }
-  const tools='<div class="rfq-filters">'+input("查找选购物料","cartQuery","","search",'placeholder="品名、规格或编号"')+
-    command("cart.remove-selected","移除所选商品")+command("cart.cleanup","清理失效商品")+'</div>';
+  const tools='<div class="rfq-filters rfq-cart-filters">'+input("查找选购物料","cartQuery","","search",'placeholder="品名、规格或编号"')+
+    '<div class="rfq-actions">'+command("cart.remove-selected","移除所选商品")+command("cart.cleanup","清理失效商品")+'</div></div>';
   return tools+[...groups].map(([supplier,rows])=>'<section data-trade-cart-group><h3>'+h(supplier)+'</h3>'+
     check("本供应商全部商品","cartGroup",supplier,rows.every(({item})=>selection.has(item.skuCode)))+
     table([["选购"],["商品"],["规格与起订"],["数量",1],["操作"]],rows.map(({product,sku,item})=>{
       const viable=sku&&product.priceVisible!==false&&sku.stock>=sku.moq;
       const marked=viable?check("选购 "+item.skuCode,"cartSelect",item.skuCode,selection.has(item.skuCode)):badge("已失效");
-      const controls=viable?'<div class="rfq-actions">'+command("cart.step","−",item.skuCode,"","-1")+
-        input("数量","cart:"+item.skuCode,item.qty,"number",'min="'+sku.moq+'" max="'+sku.stock+'" step="'+sku.step+'"')+
-        command("cart.step","＋",item.skuCode,"","1")+'</div>':"";
+      const skuCode=h(item.skuCode);
+      const stepButton=(direction,label,symbol)=>'<button type="button" data-trade-command="cart.step" data-id="'+skuCode+
+        '" data-value="'+direction+'" aria-label="'+label+'">'+symbol+'</button>';
+      const controls=viable?'<div class="stepper rfq-cart-quantity">'+stepButton(-1,"减少采购数量","−")+
+        '<input name="cart:'+skuCode+'" type="number" inputmode="numeric" aria-label="采购数量" value="'+h(item.qty)+
+        '" min="'+h(sku.moq)+'" max="'+h(sku.stock)+'" step="'+h(sku.step)+'">'+
+        stepButton(1,"增加采购数量","+")+'</div>':"";
       return [marked,(product?.img?'<img src="'+h(product.img)+'" width="44" height="44" alt="" loading="lazy">':"")+h(product?.name??item.productCode),
         h(sku?sku.spec+" · "+sku.moq+" 起订":item.skuCode),controls,command("cart.remove","删除",item.skuCode)+
         (viable?command("cart.favorite","移入常购",item.skuCode):"")];

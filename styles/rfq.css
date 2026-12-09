@@ -13,7 +13,7 @@
 .rfq-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .rfq-actions .btn, .rfq-action-bar .btn { max-width: 100%; min-width: 0; }
 .rfq-page form[data-form] { min-width: 0; }
-.rfq-page > form[data-form], .rfq-page-columns { display: grid; gap: 16px; }
+.rfq-page > form[data-form], .rfq-page > form[data-trade-form="checkout"], .rfq-page-columns { display: grid; gap: 16px; }
 .rfq-page-columns { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
 .rfq-panel { min-width: 0; padding: 18px; border: 1px solid var(--line-base); border-radius: var(--r-lg); background: var(--bg-surface); }
 .rfq-panel h2 { font-size: var(--fs-md); color: var(--ink-950); margin: 0 0 14px; }
@@ -34,6 +34,9 @@
 .rfq-sign-accept { min-height: 42px; padding-inline: 8px; }
 .rfq-filters { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(3,minmax(0,1fr)) auto; gap: 10px; align-items: end; margin-bottom: 14px; }
 .rfq-filters .rfq-actions { justify-content: end; }
+.rfq-cart-filters { grid-template-columns: minmax(0,22rem) minmax(0,1fr); }
+.rfq-cart-filters .rfq-actions { justify-content: start; }
+.rfq-cart-filters :is(input[type=search],.btn) { height: 38px; }
 .rfq-empty { color: var(--ink-500); padding: 22px 14px; text-align: center; background: var(--bg-subtle); border-radius: var(--r-md); }
 .rfq-empty p { margin: 4px 0; }
 .rfq-empty strong { color: var(--ink-700); }
@@ -43,6 +46,22 @@
 .rfq-table :is(td,th) { padding: 9px 10px; overflow-wrap: anywhere; font-size: var(--fs-sm); border-bottom: 1px solid var(--line-subtle); text-align: left; vertical-align: middle; }
 .rfq-table th { background: var(--bg-subtle); font-size: var(--fs-xs); color: var(--ink-700); font-weight: 600; }
 .rfq-table :is(td,th).rfq-numeric { text-align: right; font-variant-numeric: tabular-nums; }
+.rfq-table td[data-label="操作"] > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.rfq-cart-quantity {
+  display: inline-grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);
+  width: min(132px,100%);
+  height: 38px;
+  vertical-align: middle;
+  overflow: clip;
+}
+.rfq-cart-quantity :is(button,input) { width: 100%; min-width: 0; height: 100%; }
+.rfq-cart-quantity button { color: var(--brand-blue-dark); }
+.rfq-cart-quantity button:hover { background: var(--brand-blue-wash); }
+.rfq-cart-quantity input { appearance: textfield; font-variant-numeric: tabular-nums; }
+.rfq-cart-quantity input::-webkit-inner-spin-button,
+.rfq-cart-quantity input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.rfq-cart-quantity :is(button,input):focus-visible { outline: 2px solid var(--brand-blue); outline-offset: -2px; }
 .rfq-data-sub { display: block; margin-top: 3px; font-size: var(--fs-xs); }
 .rfq-number { font-variant-numeric: tabular-nums; color: var(--brand-blue-dark); }
 .rfq-tabs { display: flex; gap: 6px; align-items: center; margin: 0 0 14px; overflow: auto; padding-block: 2px; }
@@ -94,9 +113,12 @@
   .rfq-title-line h1 { font-size: var(--fs-lg); }
   .rfq-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .rfq-filters .rfq-actions { grid-column: 1 / -1; }
+  .rfq-cart-filters { grid-template-columns: minmax(0,1fr); }
+  .rfq-cart-filters :is(input[type=search],.btn) { min-height: 44px; }
   .rfq-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .rfq-page :is(input,select,textarea), .rfq-dialog :is(input,select,textarea) { font-size: 16px; }
   .rfq-page :is(.btn,input:not([type=checkbox],[type=radio]),select), .rfq-dialog :is(.btn,select) { min-height: 40px; }
+  .rfq-cart-quantity { width: min(154px,100%); height: 44px; }
 }
 @media (max-width: 680px) {
   .rfq-grid, .rfq-supplier-list { grid-template-columns: minmax(0,1fr); }
@@ -108,6 +130,7 @@
   .rfq-table td::before { content: attr(data-label); color: var(--ink-500); font-weight: 600; text-align: left; }
   .rfq-table td:last-child { border: 0; }
   .rfq-table td > div { min-width: 0; overflow-wrap: anywhere; }
+  .rfq-table td:has(.rfq-cart-quantity) { align-items: center; }
   .rfq-compare-desktop { display: none; }
   .rfq-compare-mobile { display: grid; gap: 7px; }
   .rfq-offer-card { min-width: 0; border-radius: var(--r-md); border: 1px solid var(--line-base); overflow: hidden; }

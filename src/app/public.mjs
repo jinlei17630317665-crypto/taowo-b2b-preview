@@ -41,7 +41,7 @@ function productCard(row,actor,inquiry=false) {
 }
 function filters(viewKey,controls,render) {
   host.insertAdjacentHTML("beforeend",'<form class="rfq-panel channel-filters" role="search">'+controls+
-    field("关键词",'<input name="q" type="search" maxlength="80" placeholder="输入品名或关键词">')+
+    field("关键词",'<input name="q" type="search" maxlength="80" placeholder="品名或关键词">')+
     '<button class="btn" type="submit">检索</button></form><section id="channelResults" aria-label="检索结果"></section>');
   const form=host.querySelector("form");
   const result=host.querySelector("#channelResults");

@@ -61,9 +61,26 @@
 .rfq-panel :is(th,td) { overflow-wrap: anywhere; }
 .rfq-panel :is(button,a.btn) { max-width: 100%; white-space: normal; }
 .rfq-panel input[type=search] { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--line-base); border-radius: var(--r-md); background: var(--bg-surface); color: var(--ink-950); font: inherit; appearance: none; }
+#workArea .ops-inline:has(> .field) { align-items: end; }
+#workArea .field input[type=date] {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  font-size: var(--fs-sm);
+}
 #workArea dialog[data-contract-preview] { width: min(640px,calc(100% - 26px)); padding: 18px; }
 [data-contract-preview-text] { max-width: 100%; overflow-wrap: anywhere; font-family: inherit; line-height: 1.55; }
+@media(min-width:1241px) {
+  #workArea .rfq-filters:has(> .field:nth-child(5)) { grid-template-columns: minmax(160px,2fr) repeat(4,minmax(0,1fr)) auto; }
+}
+@media(861px <= width <= 1240px) {
+  #workArea .rfq-filters:has(> .field:nth-child(5), input[type=date]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #workArea .rfq-filters:has(> .field:nth-child(5), input[type=date]) > .rfq-actions { grid-column: 1 / -1; }
+}
 @media(max-width:860px) {
+  #workArea .field input[type=date] { font-size: 16px; }
   .workbench-mobile-drawer { max-height: 100dvh; overflow-y: auto; scrollbar-width: thin; }
   .workbench-mobile-tabs { min-width: 0; overflow-x: auto; }
   .workbench-mobile-tabs > a { flex: 0 0 auto; }
@@ -72,5 +89,6 @@
 }
 @media(max-width:680px) {
   .rfq-form-grid, .rfq-split { grid-template-columns: minmax(0,1fr); }
+  #workArea .rfq-tabs { flex-wrap: wrap; overflow: visible; }
   #workArea :is(input,select,textarea) { font-size: 16px; }
 }

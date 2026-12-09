@@ -1,4 +1,5 @@
 import {readTrade,settlementType,estimateAftersales} from "../domain/trade.mjs";
+import {nextQuantity} from "../domain/product-data.mjs";
 import {BUY,CASH,PLATFORM_FINANCE,role} from "../domain/trade-common.mjs";
 import {renderOrderTrade,checkoutHTML,checkoutForm,orderSummary,orderTable,ordersPage,updatePerformance} from "./trade-orders.mjs";
 import {creditPage,billsPage,walletPage,clearingPage} from "./trade-finance.mjs";
@@ -146,9 +147,8 @@ export function bindTrade(host,ctx){
     }
     if(type==="cart.step"&&checkout){
       const units=checkout.elements.namedItem("cart:"+id);
-      const count=Number(units.value)||Number(units.min);
-      const next=count+Number(units.step)*Number(value);
-      units.value=Math.min(Number(units.max),Math.max(Number(units.min),next));
+      const sku={moq:Number(units.min),stock:Number(units.max),step:Number(units.step)};
+      units.value=Math.max(sku.moq,nextQuantity(sku,units.valueAsNumber||sku.moq,Number(value)));
       units.dispatchEvent(new Event("input",{bubbles:true}));
       return;
     }
