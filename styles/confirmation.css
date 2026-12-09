@@ -1,0 +1,43 @@
+.confirmation-page {
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.confirmation-example {
+  width: min(calc(100% - 24px), 640px);
+  min-inline-size: 0;
+  align-self: center;
+  justify-self: center;
+}
+.confirmation {
+  inline-size: min(calc(100% - 24px), 420px);
+  max-block-size: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line-base);
+  border-radius: var(--r-lg);
+  color: var(--ink-950);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+}
+.confirmation::backdrop {
+  background: color-mix(in srgb, var(--ink-950) 48%, transparent);
+}
+.confirmation form {
+  padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+}
+.confirmation h2 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+.confirmation p { color: var(--ink-700); }
+.confirmation-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.confirmation-actions .btn {
+  min-inline-size: 0;
+  min-block-size: 44px;
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>采购频道｜韬沃 B2B 供应链商城</title>
+  <link rel="icon" href="assets/taowo_logo.png">
+  <link rel="stylesheet" href="styles/tokens.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/base.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/rfq.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/channels.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/confirmation.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/operations.css?v=taowo-b2b">
+</head>
+<body class="channel-page">
+  <header class="channel-header"><div class="wrap">
+    <a href="index.html" class="brand-lockup" aria-label="返回韬沃采购商城">
+      <img src="assets/taowo_logo.png" alt="韬沃科技"><strong>供应链商城</strong>
+    </a>
+    <a id="channelAccount" class="btn btn-sm" href="login.html?site=b2b&amp;role=buyer">采购商登录</a>
+  </div></header>
+  <nav class="public-channel-nav wrap" aria-label="商城频道">
+    <a href="index.html#catalogResults">现货商品</a>
+    <a href="public.html?view=opportunities">询价商品</a>
+    <a href="public.html?view=shops">优选店铺</a>
+    <a href="public.html?view=points">积分商城</a>
+    <a href="public.html?view=news">行情资讯</a>
+    <a href="public.html?view=registration">企业注册与入驻</a>
+  </nav>
+  <aside class="wrap channel-ad" id="channelAd" aria-label="频道推广" hidden></aside>
+  <main id="channelContent" class="wrap channel-content" aria-label="采购频道"></main>
+  <dialog id="channelConfirmation" class="confirmation" aria-labelledby="channelConfirmTitle">
+    <form method="dialog">
+      <h2 id="channelConfirmTitle"></h2><p id="channelConfirmText"></p>
+      <label id="channelReasonField" class="field" hidden><span>原因</span><textarea maxlength="240"></textarea></label>
+      <div class="confirmation-actions"><button class="btn" value="cancel" formnovalidate>取消</button><button class="btn btn-primary" value="ok">确认</button></div>
+    </form>
+  </dialog>
+  <footer class="site-footer"><span>© 2026 韬沃科技 · 沪ICP备17015232号-3</span><span><span data-brand-field="address">上海市徐汇区桂平路555号</span> · 服务热线 <span data-brand-field="hotline">400-616-2108</span> · <span data-brand-field="serviceHours"></span></span></footer>
+  <script type="module" src="src/app/public.mjs?v=taowo-b2b"></script>
+</body>
+</html>

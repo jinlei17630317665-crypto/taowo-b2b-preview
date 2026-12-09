@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="韬沃 B2B 供应链商城，面向工业品企业采购的现货选型与询比价。">
+  <title>韬沃 B2B 供应链商城系统</title>
+  <link rel="stylesheet" href="styles/channels.css?v=taowo-b2b">
+  <link rel="icon" href="assets/taowo_logo.png">
+  <link rel="stylesheet" href="styles/tokens.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/base.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/mobile-storefront.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/storefront.css?v=taowo-b2b">
+</head>
+<body>
+  <header class="portal-header" id="portalHeader">
+    <div class="wrap">
+      <a class="brand-lockup" href="index.html" aria-label="韬沃 B2B 供应链商城首页">
+        <img src="assets/taowo_logo.png" alt="韬沃科技">
+        <span class="brand-divider"></span>
+        <div class="brand-title">
+          <b>B2B 供应链商城</b>
+          <small>S2B2B 多源供货与企业集采</small>
+        </div>
+      </a>
+
+      <form class="dual-search" id="catalogSearch" role="search">
+        <select id="searchScope" aria-label="搜索范围">
+          <option value="goods">商品</option>
+          <option value="shop">供应商</option>
+        </select>
+        <input type="text" id="kwInput" list="searchSuggestions" aria-label="型号、品名或供应商" maxlength="80" placeholder="物料编码、型号或品名">
+        <datalist id="searchSuggestions"></datalist>
+        <button type="submit" id="doSearchBtn">搜索</button>
+      </form>
+
+      <nav class="portal-nav-inline">
+        <a class="active" href="index.html#catalogResults">现货选型</a>
+        <a href="buyer.html?view=new" data-protected>发布询价</a>
+        <a href="supplier.html">供应商中心</a>
+      </nav>
+
+      <div class="portal-right">
+        <button type="button" class="btn" id="openCartBtn">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>进货单</span>
+          <span class="pill-count num" id="cartNum">0</span>
+        </button>
+        <button type="button" class="btn" id="signInBtn">登录</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 采购门户与现货选型 ==================== -->
+  <main id="view-portal" class="view-sec">
+    <div class="wrap" style="padding-bottom:28px">
+      <!-- B 的紧凑三联工业棚拍主视觉（压低至 152px 确保首屏直出下方商品规格与价格） -->
+      <section class="hero-compact">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">企业级工业品集采与 S2B2B 协同</span>
+          <h1><span id="heroTitle">按工程规格找现货</span><span class="hero-title-divider"> · </span><span class="hero-title-offer" id="heroSubtitle">合单阶梯锁协议价</span></h1>
+          <p>查询规格与库存，合并多规格采购，向供应商获取报价。</p>
+          <div id="portalCarousel" class="portal-carousel" aria-label="商城推荐" hidden></div>
+        </div>
+        <div class="hero-showcase">
+          <div class="hero-tile" data-cat-pick="低压配电">
+            <img src="assets/prod_breaker.jpg" alt="低压配电保护">
+            <span>低压配电保护</span>
+          </div>
+          <div class="hero-tile" data-cat-pick="流体阀门">
+            <img src="assets/prod_valve.jpg" alt="工业阀门管件">
+            <span>工业阀门管件</span>
+          </div>
+          <div class="hero-tile" data-cat-pick="电线电缆">
+            <img src="assets/prod_cable.jpg" alt="国标电力线缆">
+            <span>国标电力线缆</span>
+          </div>
+        </div>
+      </section>
+      <aside class="channel-ad" id="homeAd" aria-label="商城公告推广" hidden></aside>
+
+      <nav class="public-channel-nav" id="channels" aria-label="商城频道">
+        <a href="index.html#catalogResults">现货商品</a>
+        <a href="public.html?view=opportunities">询价商品</a>
+        <a href="public.html?view=shops">优选店铺</a>
+        <a href="public.html?view=points">积分商城</a>
+        <a href="public.html?view=news">行情资讯</a>
+        <a href="public.html?view=registration">企业注册与入驻</a>
+      </nav>
+      <div class="portal-site-row">
+        <label for="siteRegion">采购站点<select id="siteRegion" aria-label="采购站点"></select></label>
+        <div id="portalHotWords" aria-label="热搜关键词"></div>
+        <a class="btn btn-sm" id="portalMessages" href="buyer.html?view=messages" data-protected>站内消息</a>
+      </div>
+
+      <!-- B 的六大线性图标类目 + A 的企业授信进度与采购四态待办（收纳于同一干净大底板） -->
+      <section class="portal-unified-strip">
+        <div class="cat-icon-row" id="iconCatRow">
+          <button type="button" class="cat-icon-btn on" data-cat="">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <div><b>全部现货</b><small id="catalogAvailableCount"></small></div>
+          </button>
+          <button type="button" class="cat-icon-btn" data-cat="电线电缆">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M8 5v14M16 5v14"/></svg>
+            <div><b>电线电缆</b><small>阻燃电力与控制缆</small></div>
+          </button>
+          <button type="button" class="cat-icon-btn" data-cat="流体阀门">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 12h5M17 12h5M12 2v5M8 2h8"/></svg>
+            <div><b>管路阀门</b><small>球阀 · 蝶阀 · 过滤</small></div>
+          </button>
+          <button type="button" class="cat-icon-btn" data-cat="低压配电">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M12 12v5"/></svg>
+            <div><b>电工配电</b><small>断路器 · 漏保箱</small></div>
+          </button>
+          <button type="button" class="cat-icon-btn" data-cat="电动工具">
+            <svg class="ico" viewBox="0 0 24 24"><path d="m14 4 6 6-9 9H5v-6l9-9Z"/></svg>
+            <div><b>工具设备</b><small>无刷角磨与风炮</small></div>
+          </button>
+          <button type="button" class="cat-icon-btn" data-cat="紧固辅料">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div><b>紧固与劳保</b><small>高强螺栓 · 防护</small></div>
+          </button>
+        </div>
+
+        <div class="credit-todo-row portal-actions" id="portalActions">
+          <p id="buyerNote">登录采购账号后，可查看本企业报价和采购待办。</p>
+          <div class="portal-action-links">
+            <button type="button" class="btn btn-sm" data-utility="history">最近浏览</button>
+            <button type="button" class="btn btn-sm" data-utility="saved">我的收藏</button>
+            <a href="buyer.html?view=inquiries" class="btn btn-sm" data-protected>采购商中心</a>
+          </div>
+        </div>
+        <details class="store-notices">
+          <summary>公开采购商机</summary>
+          <ul id="openNotices"></ul>
+        </details>
+      </section>
+
+      <!-- A 的左 236px 参数漏斗 + 右侧「A 紧凑规格表 ⇄ B 图卡网格」双视图 -->
+      <div class="catalog-layout">
+        <button class="btn mobile-facet-toggle" type="button" aria-controls="catalogFilters" aria-expanded="false">
+          <span>参数筛选 <small class="mobile-filter-count" id="filterCount" hidden></small></span>
+          <svg class="ico mobile-filter-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <aside class="panel" id="catalogFilters" aria-label="商品筛选">
+          <div class="facet-group grouped-selects">
+            <label class="facet-head" for="categoryFilter">一级类目</label>
+            <select id="categoryFilter"><option value="">全部类目</option></select>
+            <label class="facet-head" for="subCategoryFilter">二级类目</label>
+            <select id="subCategoryFilter" disabled><option value="">不限子类目</option></select>
+            <label class="facet-head" for="typeFilter">三级类目</label>
+            <select id="typeFilter" disabled><option value="">不限商品类型</option></select>
+            <label class="facet-head" for="leafFilter">四级类目</label>
+            <select id="leafFilter" disabled><option value="">不限细分类目</option></select>
+          </div>
+          <div class="facet-group">
+            <div class="facet-head">商品品牌</div>
+            <div id="brandChecks"></div>
+          </div>
+          <div class="facet-group" id="techFilterGroup" hidden>
+            <div class="facet-head">技术规格</div>
+            <div id="techChecks"></div>
+            <div class="store-attributes" id="boundAttributes"></div>
+          </div>
+          <div class="facet-group">
+            <div class="facet-head">S2B2B 供货模式<span>多选</span></div>
+            <div id="modeChecks"></div>
+          </div>
+          <div class="facet-group">
+            <div class="facet-head">执行标准与等级<span>多选</span></div>
+            <div id="stdChecks"></div>
+          </div>
+          <div class="facet-group">
+            <div class="facet-head">含税单价区间<span>元</span></div>
+            <div class="store-price-range">
+              <input type="number" id="minPriceInp" class="num" min="0" step="0.01" aria-label="最低含税单价" placeholder="最低">
+              <span>至</span>
+              <input type="number" id="maxPriceInp" class="num" min="0" step="0.01" aria-label="最高含税单价" placeholder="最高">
+            </div>
+            <p class="store-inline-error" id="priceFilterError" role="status" hidden></p>
+          </div>
+          <div class="facet-group">
+            <label class="facet-opt"><input type="checkbox" id="chkStock"> <b>仅看现货有库存</b></label>
+            <label class="facet-opt" id="agreementFilter" hidden><input type="checkbox" id="chkAgree"> <span>仅看本企协议价专供</span></label>
+            <button type="button" class="btn btn-sm" id="resetFacetBtn" style="width:100%;margin-top:8px">清空筛选条件</button>
+          </div>
+          <button class="btn btn-primary mobile-facet-apply" type="button">查看筛选结果</button>
+        </aside>
+
+        <section class="panel" id="catalogResults" aria-labelledby="resultsTitle">
+          <aside class="channel-ad" id="catalogAd" aria-label="选品频道推广" hidden></aside>
+          <div id="selectedFilters" class="selected-filters" hidden></div>
+          <h2 class="store-sr" id="resultsTitle">现货目录</h2>
+          <div class="catalog-toolbar">
+            <div class="sort-pills" id="sortPills">
+              <button type="button" data-sort="default" class="on">综合推荐</button>
+              <button type="button" data-sort="priceAsc">含税单价 ↑</button>
+              <button type="button" data-sort="priceDesc">含税单价 ↓</button>
+              <button type="button" data-sort="salesDesc">采购热度 ↓</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="num" style="font-size:12px;color:var(--ink-500)">匹配 <b id="skuTotal" style="color:var(--ink-950)">0</b> 款商品</span>
+              <div class="view-toggle" id="layoutToggle">
+                <button type="button" data-layout="table" class="on">规格表</button>
+                <button type="button" data-layout="grid">商品卡片</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tableContainer">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>商品名称 / 物料编码 / 供应商</th>
+                  <th>核心技术参数</th>
+                  <th>供货模式</th>
+                  <th class="t-right">起订 / 步长</th>
+                  <th class="t-right">含税起价</th>
+                  <th class="t-right">可售库存</th>
+                  <th class="t-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody"></tbody>
+            </table>
+          </div>
+          <div id="gridContainer" class="card-grid" hidden></div>
+          <div id="storeFinder" class="store-finder" hidden></div>
+          <div id="catalogEmpty" class="store-empty" hidden>
+            <strong>没有匹配的商品</strong>
+            <p>可以放宽筛选条件，或直接把商品名称和规格发送给供应商。</p>
+            <button type="button" class="btn" data-clear>清空筛选</button>
+            <a href="buyer.html?view=new" class="btn btn-primary" id="emptyInquiry" data-protected>按需求发起询价</a>
+          </div>
+          <nav class="catalog-pager" id="catalogPager" aria-label="现货目录分页" hidden></nav>
+        </section>
+      </div>
+      <section class="rfq-panel portal-floors" id="industryFloors" aria-label="行业货源与品牌"></section>
+      <ul id="portalGuarantees" aria-label="采购服务保障"></ul>
+      <section class="rfq-panel" id="portalNews">
+        <h2>行情资讯与平台公告</h2>
+        <div id="portalArticles"></div>
+      </section>
+    </div>
+  </main>
+
+
+  <main id="view-detail" class="view-sec" hidden></main>
+  <dialog class="store-dialog" id="storeDialog" aria-labelledby="storeDialogTitle"></dialog>
+  <output aria-live="polite" role="status" class="store-toast" id="storeToast" hidden></output>
+  <footer class="site-footer" id="portalFooter">
+    <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span><b>韬沃科技</b> · 企业级 B2B 供应链数字化采销协同平台 · © 2026 韬沃科技 · 沪ICP备17015232号-3</span>
+      <span class="num"><span data-brand-field="address">上海市徐汇区桂平路555号</span> · <button type="button" class="store-text-button" data-utility="help">客服与商务热线 <span data-brand-field="hotline">400-616-2108</span></button> · <span data-brand-field="serviceHours"></span></span>
+    </div>
+  </footer>
+
+
+  <script type="module" src="src/pages/storefront.mjs"></script>
+</body>
+</html>

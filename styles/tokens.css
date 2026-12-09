@@ -1,0 +1,69 @@
+/* ==========================================================================
+   韬沃 B2B 供应链商城系统 · 方案 A+B 融合版设计令牌（tokens.css）
+   融合基因：方案 B 韬沃品牌色与双轨骨架 × 方案 A 紧致细线秩序与高密度工程选型内核
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* 1. 韬沃官网品牌主色与采销协同语义色（吸收方案 B 品牌基因 + 方案 A 克制对比度） */
+  --brand-blue: #0874C9;
+  --brand-blue-dark: #065CA4;
+  --brand-blue-soft: #E8F2FF;
+  --brand-blue-wash: #F0F6FE;
+
+  --collab-teal: #176D63;
+  --collab-teal-soft: #EAF5F1;
+  --collab-teal-border: #BFE0D6;
+
+  --trade-amber: #B97718;
+  --trade-amber-ink: #84530D;
+  --trade-amber-soft: #FDF5E8;
+  --trade-amber-border: #EDD3A4;
+
+  --state-danger: #B42318;
+  --state-danger-soft: #FBEDEB;
+
+  /* 2. 带冷蓝钢色相 8 级中性色阶（严禁 #000 纯黑与 #808080 纯灰，中性面积 > 82%） */
+  --ink-950: #13263B;
+  --ink-900: #1B3149;
+  --ink-700: #344B63;
+  --ink-500: #586D82;
+  --ink-400: #7B8FA3;
+  --line-strong: #BCCBE0;
+  --line-base: #DCE5F0;
+  --line-subtle: #EBF0F7;
+  --bg-subtle: #EFF4FA;
+  --bg-canvas: #F4F7FB;
+  --bg-surface: #FFFFFF;
+
+  /* 双轨后台一级深色窄轨 */
+  --rail-bg: #16324A;
+  --rail-active: #274E6E;
+  --rail-ink: #E6F0F8;
+
+  /* 3. 字体与金融级等宽数字节奏 */
+  --font-sans: "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-num: "Inter", "Segoe UI", "HarmonyOS Sans SC", "Noto Sans SC", sans-serif;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 26px;
+
+  /* 4. 折中干练圆角与克制层次（取 A 的 4-6px 精密感与 B 的 8px 外框亲和度） */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --shadow-card: 0 6px 20px rgba(21, 43, 66, 0.04);
+  --shadow-modal: 0 20px 52px rgba(19, 38, 59, 0.22);
+  --focus-ring: 0 0 0 3px rgba(8, 116, 201, 0.16);
+
+  /* 5. 布局骨架尺寸 */
+  --container-w: 1320px;
+  --facet-w: 236px;
+  --rail-primary-w: 64px;
+  --rail-secondary-w: 188px;
+  --mobile-top-h: 54px;
+}

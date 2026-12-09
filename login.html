@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>企业登录｜韬沃 B2B 供应链商城系统</title>
+  <link rel="icon" href="assets/taowo_logo.png">
+  <link rel="stylesheet" href="styles/tokens.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/base.css?v=taowo-b2b">
+  <link rel="stylesheet" href="styles/login.css?v=taowo-b2b">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-brand">
+      <a href="index.html" class="login-logo"><img src="assets/taowo_logo.png" alt="韬沃科技"></a>
+      <h1>韬沃 B2B<br>供应链商城系统</h1>
+      <p>集中管理采购询价、供应商报价和电子购销合同。</p>
+      <div class="login-pictures" aria-label="工业采购品类">
+        <img src="assets/prod_breaker.jpg" alt="低压断路器">
+        <img src="assets/prod_valve.jpg" alt="工业法兰球阀">
+        <img src="assets/prod_cable.jpg" alt="国标电力线缆">
+      </div>
+    </section>
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <nav class="login-tabs" aria-label="登录端别">
+        <button type="button" data-end="buyer">采购商</button>
+        <button type="button" data-end="supplier">供应商</button>
+        <button type="button" data-end="platform">平台运营</button>
+      </nav>
+      <h2 id="loginTitle">采购商中心</h2>
+      <p id="loginScope" class="login-description">登录后继续企业采购与审批。</p>
+      <form id="loginForm">
+        <div class="field"><label for="account">账号或手机号</label><input id="account" name="account" autocomplete="username" required spellcheck="false" autocapitalize="none"></div>
+        <div class="field"><label for="secret">密码</label>
+          <div class="login-password">
+            <input id="secret" name="secret" type="password" autocomplete="current-password" required>
+            <button type="button" id="togglePassword" class="btn btn-sm" aria-label="显示密码" aria-pressed="false">显示</button>
+          </div>
+        </div>
+        <p id="loginError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary login-submit">登录</button>
+      </form>
+      <form id="recoveryForm" hidden>
+        <p class="login-description">请向平台管理员申请找回码。找回码有效期为 15 分钟。</p>
+        <div class="field"><label for="recoveryAccount">账号或手机号</label><input id="recoveryAccount" autocomplete="username" required></div>
+        <div class="field"><label for="recoveryCode">找回码</label><input id="recoveryCode" autocomplete="off" maxlength="24" required></div>
+        <div class="field"><label for="recoveryPassword">新密码</label><input id="recoveryPassword" type="password" autocomplete="new-password" minlength="10" maxlength="64" required></div>
+        <p id="recoveryError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary login-submit">保存新密码</button>
+      </form>
+      <p id="recoveryDone" class="login-description" role="status" hidden></p>
+      <button type="button" id="toggleRecovery" class="btn btn-sm">忘记密码</button>
+      <nav class="login-destinations" aria-label="注册与商城入口">
+        <a class="login-back" href="public.html?view=registration">企业注册与供应商入驻</a>
+        <a class="login-back" href="index.html">← 返回采购商城</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2026 韬沃科技 · 沪ICP备17015232号-3</span><span><span data-brand-field="address">上海市徐汇区桂平路555号</span> · 服务热线 <span data-brand-field="hotline">400-616-2108</span> · <span data-brand-field="serviceHours"></span></span></footer>
+  <script type="module" src="src/app/login.mjs?v=taowo-b2b"></script>
+</body>
+</html>
