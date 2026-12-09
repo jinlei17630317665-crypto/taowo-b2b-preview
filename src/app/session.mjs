@@ -1,9 +1,11 @@
 import {operationsDirectory} from "../domain/operations-state.mjs";
-import {accounts as initialAccounts,ends,publicActor} from "./accounts.mjs";
-export {ends,getDirectory,roleNames} from "./accounts.mjs";
+import {accounts as initialAccounts,ends,publicActor} from "./accounts.mjs?v=taowo-b2b-admin1";
+export {ends,getDirectory,roleNames} from "./accounts.mjs?v=taowo-b2b-admin1";
 
 const keyPrefix = "taowo-b2b.session.";
 const accountKey = "taowo-b2b.account-preferences.v1";
+const fixedCredentialVersion = "fixed-admin-v1";
+const fixedPasswordMessage = "该总管理员使用固定密码，请查看各端登录账号清单。";
 const lifetime = 8 * 60 * 60 * 1000;
 const defaultEnd = "buyer";
 export const endPage = end => (Object.hasOwn(ends,end) ? end : defaultEnd) + ".html";
@@ -54,7 +56,7 @@ export function createAuth({tab=browserStorage("sessionStorage"),shared=browserS
     if (!session || session.end !== end || session.until <= clock()) return null;
     const entry = entries().find(item=>item.id===session.id&&item.end===end&&status(item)==="active");
     const current = entry && preferences()[entry.id];
-    return entry && (current?.version ?? 0) === session.version ? entry : null;
+    return entry && (entry.fixedPassword ? fixedCredentialVersion : current?.version ?? 0) === session.version ? entry : null;
   }
   function getActor(end) {
     const entry = findSignedIn(end);
@@ -71,14 +73,15 @@ export function createAuth({tab=browserStorage("sessionStorage"),shared=browserS
     const entry = lookup(end,account);
     if (status(entry)!=="active") return null;
     const data = preferences();
-    const settings = data[entry.id] ?? {};
+    const settings = entry.fixedPassword ? {} : data[entry.id] ?? {};
     if (password !== (settings.password ?? entry.password)) return null;
     const time = clock();
     settings.lastLoginAt = time;
     settings.device = globalThis.navigator?.userAgentData?.platform || "当前浏览器";
     data[entry.id] = settings;
     shared.setItem(accountKey, JSON.stringify(data));
-    tab.setItem(keyPrefix+end,JSON.stringify({end,id:entry.id,until:time+lifetime,version:settings.version??0}));
+    tab.setItem(keyPrefix+end,JSON.stringify({end,id:entry.id,until:time+lifetime,
+      version:entry.fixedPassword ? fixedCredentialVersion : settings.version??0}));
     return publicActor(entry);
   }
   function logout(end) {
@@ -90,13 +93,14 @@ export function createAuth({tab=browserStorage("sessionStorage"),shared=browserS
     const last = preferences()[entry.id] ?? {};
     const phone=entry.mobile??entry.phone;
     const email=entry.email;
-    return {account:entry.account,lastLoginAt:last.lastLoginAt ?? null,device:last.device || "当前浏览器",
+    return {account:entry.account,fixedPassword:entry.fixedPassword===true,lastLoginAt:last.lastLoginAt ?? null,device:last.device || "当前浏览器",
       phone:phone ? phone.slice(0,3)+"••••"+phone.slice(-4):"未绑定",
       email:email ? email.replace(/^([^@])[^@]*(?=@)/,"$1•••"):"未绑定"};
   }
   function changePassword(end,oldPassword,newPassword) {
     const entry = findSignedIn(end);
     if (!entry) throw new Error("请先登录当前端。");
+    if (entry.fixedPassword) throw new Error(fixedPasswordMessage);
     const data = preferences();
     const prior = data[entry.id] ?? {};
     if (oldPassword !== (prior.password ?? entry.password)) throw new Error("原密码不正确。");
@@ -113,6 +117,7 @@ export function createAuth({tab=browserStorage("sessionStorage"),shared=browserS
     if (findSignedIn("platform")?.role !== "superadmin") throw new Error("需要平台超级管理员授权。");
     const entry = lookup(end,account);
     if (status(entry) !== "active") throw new Error("未找到可用账号，请核对端别和账号。");
+    if (entry.fixedPassword) throw new Error(fixedPasswordMessage);
     const data = preferences();
     const code = makeCode();
     data[entry.id] = {...data[entry.id],recovery:{code,until:clock()+15*60_000}};
@@ -121,6 +126,7 @@ export function createAuth({tab=browserStorage("sessionStorage"),shared=browserS
   }
   function redeemRecovery(end, account, code, password) {
     const entry = lookup(end,account);
+    if (entry?.fixedPassword) throw new Error(fixedPasswordMessage);
     const data = preferences();
     const settings = entry && data[entry.id];
     if (status(entry) !== "active" || !settings?.recovery || settings.recovery.until <= clock() ||

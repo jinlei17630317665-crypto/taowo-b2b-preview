@@ -1,4 +1,5 @@
 import {admissionStages, assertCleanContent} from "./operations-state.mjs";
+import {accounts as builtInAccounts} from "../app/accounts.mjs";
 import {supplierActionGroups} from "./operations-access.mjs";
 import {entityId, guard, required, role, text} from "./trade-common.mjs";
 
@@ -81,7 +82,7 @@ export function executeIdentity(state,ops,actor,a,now){
     guard(typeof password==="string"&&password.length>=10&&password.length<=64,"密码须为 10 至 64 位。");
     guard(!ops.admissions.some(row=>row!==old&&row.code===fields.code)&&
       !ops.companies.some(row=>row.code===fields.code),"该统一社会信用代码已登记。");
-    guard(![...state.accounts??[],...ops.accounts,...ops.employees,...ops.admissions.filter(row=>row!==old)]
+    guard(![...builtInAccounts,...state.accounts??[],...ops.accounts,...ops.employees,...ops.admissions.filter(row=>row!==old)]
       .some(row=>row.account?.toLowerCase()===account&&row.end===fields.end),"登录账号已被使用。");
     const row={...old,...fields,account,password,id:old?.id??entityId("QY",ops.admissions,now),status:admissionStages[0],
       createdAt:old?.createdAt??now,updatedAt:now,trail:[...(old?.trail??[]),{name:fields.contact,decision:old?"重新提交":"提交申请",at:now}]};
@@ -188,7 +189,7 @@ export function executeIdentity(state,ops,actor,a,now){
       guard(companyRoles(actor.end).includes(a.role)&&a.role!==(actor.end==="buyer"?"owner":"admin"),"请选择有效的内部岗位。");
       const account=required(a.account,"登录账号").toLowerCase();
       guard(/^[\w.@+-]{5,40}$/.test(account),"登录账号格式不正确。");
-      guard(![...state.accounts??[],...ops.accounts,...ops.employees].some(row=>row.id!==a.id&&row.account?.toLowerCase()===account&&row.end===actor.end),"该登录账号已使用。");
+      guard(![...builtInAccounts,...state.accounts??[],...ops.accounts,...ops.employees].some(row=>row.id!==a.id&&row.account?.toLowerCase()===account&&row.end===actor.end),"该登录账号已使用。");
       const password=a.password||current?.password;
       guard(typeof password==="string"&&password.length>=10&&password.length<=64,"密码须为 10 至 64 位。");
       const name=required(a.name,"成员姓名"),department=required(a.department,"所属部门");

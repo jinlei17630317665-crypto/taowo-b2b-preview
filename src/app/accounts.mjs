@@ -1,4 +1,3 @@
-const initialPassword = "TwB2B-Nexus!2026";
 const columns = [
   ["owner-east","east.owner","buyer","owner","buyer-east","谭启宁","华东机电安装工程有限公司"],
   ["buy-east","east.purchase","buyer","procurement","buyer-east","周明轩","华东机电安装工程有限公司"],
@@ -27,14 +26,16 @@ export const roleNames = Object.freeze({
   manager: "销售主管", sales: "跟单销售", operator: "交易运营", finance: "平台财务"
 });
 export const ends = Object.freeze({buyer:"采购商中心",supplier:"供应商中心",platform:"平台运营后台"});
-export const accounts = columns.map(([id,account,end,role,companyId,name,companyName]) =>
-  Object.freeze({id,account,end,role,companyId,name,companyName,status:"active",password:initialPassword})
-);
+const fixedAdministratorIds = new Set(["owner-east","admin-east","platform-admin"]);
+const directory = columns.map(([id,account,end,role,companyId,name,companyName]) =>
+  ({id,account,end,role,companyId,name,companyName}));
+export const accounts = directory.filter(row=>fixedAdministratorIds.has(row.id)).map(row=>
+  Object.freeze({...row,status:"active",password:"taowo123",fixedPassword:true}));
 export function publicActor(account) {
   const {id,end,role,companyId,name,companyName} = account;
   return {id,end,role,companyId,name,companyName};
 }
-export const directoryActors = accounts.map(publicActor);
+export const directoryActors = directory.map(publicActor);
 export function getDirectory() {
   function companiesFor(end) {
     return [...new Map(directoryActors.filter(row=>row.end===end).map(row=>[

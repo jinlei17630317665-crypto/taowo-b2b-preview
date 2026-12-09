@@ -1,4 +1,4 @@
-import {accountInfo,changePassword,ends,endPage,getActor,getDirectory,issueRecovery,logout,requireEnd,roleNames} from "./session.mjs?v=taowo-b2b";
+import {accountInfo,changePassword,ends,endPage,getActor,getDirectory,issueRecovery,logout,requireEnd,roleNames} from "./session.mjs?v=taowo-b2b-admin1";
 import {availableRoutes,defaultView,routeGroup,routeGroups} from "./routes.mjs";
 import {paintBrandInfo} from "./store-brand.mjs";
 
@@ -248,13 +248,16 @@ function syncActionControls(main,state,actor,allowed) {
 
 function renderAccount(main) {
   const info=accountInfo(end);
+  const passwordControls=info?.fixedPassword ? '<p>密码设置 · 固定密码</p>' :
+    '<form><div class="field"><label for="priorPassword">原密码</label><input type="password" id="priorPassword" autocomplete="current-password" required></div>'+
+    '<div class="field"><label for="newPassword">新密码</label><input type="password" id="newPassword" autocomplete="new-password" required minlength="10" maxlength="64"></div>'+
+    '<p id="accountMessage" role="status"></p><button type="submit" class="btn btn-primary">保存新密码</button></form>';
   main.innerHTML='<section class="panel wb-account"><h1>账户安全</h1>'+
     '<p>登录账号 <strong>'+esc(info?.account)+'</strong></p>'+
     '<p>绑定手机 <span class="num">'+esc(info?.phone)+'</span> · 联系邮箱 '+esc(info?.email)+'</p>'+
     '<p>最近登录 <span class="num">'+esc(info?.lastLoginAt ? new Date(info.lastLoginAt).toLocaleString("zh-CN") : "无记录")+'</span> · '+esc(info?.device)+'</p>'+
-    '<form><div class="field"><label for="priorPassword">原密码</label><input type="password" id="priorPassword" autocomplete="current-password" required></div>'+
-    '<div class="field"><label for="newPassword">新密码</label><input type="password" id="newPassword" autocomplete="new-password" required minlength="10" maxlength="64"></div>'+
-    '<p id="accountMessage" role="status"></p><button type="submit" class="btn btn-primary">保存新密码</button></form></section>';
+    passwordControls+'</section>';
+  if(info?.fixedPassword)return;
   main.querySelector("form").onsubmit=event=>{
     event.preventDefault();
     const message=main.querySelector("#accountMessage");

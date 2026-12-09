@@ -1,4 +1,4 @@
-import {getActor} from "./session.mjs?v=taowo-b2b";
+import {getActor} from "./session.mjs?v=taowo-b2b-admin1";
 import {store} from "../store.mjs";
 import {readRfq} from "../domain/rfq.mjs";
 import {catalog,unitPrice,categoryData} from "../domain/product-data.mjs";

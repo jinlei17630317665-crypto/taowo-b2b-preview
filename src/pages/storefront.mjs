@@ -12,7 +12,7 @@ const defaultFilters = () => ({
 const arrow = '<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>';
 
 async function initStorefront() {
-  const {getActor,authenticate,loginError,logout} = await import("../app/session.mjs?v=taowo-b2b");
+  const {getActor,authenticate,loginError,logout} = await import("../app/session.mjs?v=taowo-b2b-admin1");
   const {readRfq} = await import("../domain/rfq.mjs");
   const {store} = await import("../store.mjs");
   const {projectCatalog,storefrontCategories,freightEstimate} = await import("../domain/catalog.mjs");

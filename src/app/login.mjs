@@ -1,4 +1,4 @@
-import {authenticate,ends,loginDestination,loginError,redeemRecovery} from "./session.mjs?v=taowo-b2b";
+import {authenticate,ends,loginDestination,loginError,redeemRecovery} from "./session.mjs?v=taowo-b2b-admin1";
 import {paintBrandInfo} from "./store-brand.mjs";
 import {store} from "../store.mjs";
 
